@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+import 'package:mvvm_project/views/signup_page.dart';
+import 'package:provider/provider.dart';
+import 'package:mvvm_project/viewmodels/auth_viewmodel.dart';
+
+class LoginPage extends StatelessWidget {
+  final emailController= TextEditingController();
+  final passwordController=TextEditingController();
+  @override
+  Widget build(BuildContext context) {
+    final vm= Provider.of<AuthViewmodel>(context);
+    return Scaffold(
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Colors.blue, Colors.purple],
+          ),
+        ),
+
+        child: Center(
+          child: Container(
+            width: 320,
+            padding: EdgeInsets.all(20),
+
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 10,
+                )
+              ],
+            ),
+
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text("Login",
+                    style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.bold
+                    )),
+
+                SizedBox(height: 20),
+                TextField(
+                  controller: emailController,
+                  decoration: InputDecoration(
+                    labelText: "Email",
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+                SizedBox(height: 15),
+                TextField(
+                  controller: passwordController,
+                  obscureText: true,
+                  decoration: InputDecoration(
+                    labelText: "Password",
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+
+                SizedBox(height: 20),
+
+                Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.blue,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: TextButton(
+                    onPressed: (){
+                      Provider.of<AuthViewmodel>(context,
+                          listen:false).login(
+                          emailController.text,
+                          passwordController.text
+                      );
+                    },
+                    child: Text("Login",
+                        style: TextStyle(color: Colors.white)),
+                  ),
+                ),
+
+                SizedBox(height: 10),
+
+                Text(vm.message),
+
+                TextButton(
+                  onPressed: (){
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => SignupPage(),
+                      ),
+                    );
+                    },
+                  child: Text("Create Account"),
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+
+  }
+
+}
